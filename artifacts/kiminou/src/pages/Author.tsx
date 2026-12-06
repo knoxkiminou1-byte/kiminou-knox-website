@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { PageHero, Section, CtaBand } from "@/components/Page";
 import Seo from "@/components/Seo";
+import { BioIntroduction, BioBody } from "@/components/OfficialBiography";
 
 const lanes = [
   {
@@ -54,7 +55,7 @@ export default function Author() {
               Kiminou <em className="italic">Knox.</em>
             </>
           }
-          lede="Bay Area raised. Author of ten books, speaker, 6’8″ forward/center, and host of the KimYaps podcast — building a body of work about discipline, identity, and voice."
+          lede="Author, poet, athlete and entrepreneur."
         />
 
         <Section>
@@ -71,23 +72,12 @@ export default function Author() {
               </figcaption>
             </figure>
             <div className="space-y-6 text-lg md:text-xl leading-relaxed text-(--kk-ink)/80 max-w-2xl">
-              <p>
-                Kiminou Knox is a Bay Area raised author and poet with ten published books.
-                He writes across poetry, faith, identity, love, family, imagination, and youth
-                storytelling, and is the creator of the Black Boy Lie universe.
-              </p>
-              <p>
-                His essay was named the top essay at the Miles Hall Foundation’s Breaking
-                Barriers Youth Summit in February 2025. He speaks to schools, teams, and youth
-                programs on discipline, voice, and the cost of silence — and hosts KimYaps, a
-                podcast about navigating pain, finding purpose, and giving grace.
-              </p>
-              <p>
-                Before the books, there was basketball: a 6'8" forward/center whose mornings
-                in the gym became the template for everything — the writing, the building, and
-                the businesses.
-              </p>
+              <h2 className="font-serif text-3xl font-bold">About Kiminou Knox</h2>
+              <BioIntroduction />
             </div>
+          </div>
+          <div className="mt-10 max-w-3xl text-lg md:text-xl leading-relaxed text-(--kk-ink)/80">
+            <BioBody />
           </div>
         </Section>
 
