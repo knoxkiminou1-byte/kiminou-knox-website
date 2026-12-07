@@ -6,17 +6,6 @@
   "outputDirectory": "artifacts/kiminou/dist/public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    }
-  ],
   "redirects": [
     {
       "source": "/home",
@@ -32,16 +21,6 @@
       "source": "/presskit",
       "destination": "/press",
       "permanent": true
-    },
-    {
-      "source": "/photos",
-      "destination": "/image-sitemap.xml",
-      "permanent": false
-    },
-    {
-      "source": "/photos/",
-      "destination": "/image-sitemap.xml",
-      "permanent": false
     },
     {
       "source": "/podcast",
@@ -81,6 +60,26 @@
     {
       "source": "/blog/seven-books-before-twenty-why-i-couldnt-stop/",
       "destination": "/blog/eight-books-before-twenty-why-i-couldnt-stop",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/author",
+      "permanent": true
+    },
+    {
+      "source": "/works",
+      "destination": "/books",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/photos",
+      "destination": "/media",
       "permanent": true
     }
   ]

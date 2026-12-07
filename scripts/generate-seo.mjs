@@ -7,9 +7,8 @@ const authorProfile = JSON.parse(fs.readFileSync(authorProfilePath, "utf8"));
 const canonicalBookTitles = authorProfile.canonicalBooks.map(({ title }) => title);
 
 const SITE_URL = "https://www.kiminouknox.com";
-// STAGING COPY (kiminou-knox-website rebuild canvas): the generated
-// robots.txt blocks all crawlers while the rebuild is in progress.
-// Flip back to the production version before this ever serves the live domain.
+// Production is indexable; preview/local builds fail closed unless explicitly enabled.
+const indexable = process.env.SEO_INDEXABLE === '1' || (process.env.SEO_INDEXABLE !== '0' && process.env.VERCEL_ENV === 'production');
 const SITE_NAME = "Kiminou Knox";
 const SITE_DESCRIPTION = authorProfile.searchDescription;
 const SITE_IMAGE = `${SITE_URL}/og-image.png`;
@@ -263,9 +262,8 @@ const publishedPosts = blogData.posts
 
 const routes = [
   { loc: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
-  { loc: "/about", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { loc: "/works", changefreq: "monthly", priority: "0.9", lastmod: today },
   { loc: "/author", changefreq: "monthly", priority: "0.9", lastmod: today },
+  { loc: "/work", changefreq: "monthly", priority: "0.75" },
   { loc: "/legacy", changefreq: "monthly", priority: "0.7", lastmod: today },
   { loc: "/books", changefreq: "weekly", priority: "0.95", lastmod: today },
   { loc: "/books/universe", changefreq: "monthly", priority: "0.7", lastmod: today },
@@ -276,7 +274,6 @@ const routes = [
   { loc: "/media", changefreq: "monthly", priority: "0.65", lastmod: today },
   { loc: "/sports", changefreq: "monthly", priority: "0.8", lastmod: today },
   { loc: "/sports/recruiting", changefreq: "monthly", priority: "0.75", lastmod: today },
-  { loc: "/portfolio", changefreq: "monthly", priority: "0.75", lastmod: today },
   { loc: "/blog", changefreq: "weekly", priority: "0.9", lastmod: today },
   { loc: "/reading-list", changefreq: "monthly", priority: "0.75", lastmod: today },
 ];
@@ -658,7 +655,7 @@ const blogRouteMeta = publishedPosts.map((post) => ({
   },
 }));
 
-const routeManifestRoutes = [...baseRouteMeta, ...bookRouteMeta, ...blogRouteMeta].map((route) => {
+const routeManifestRoutes = [...baseRouteMeta, ...bookRouteMeta, ...blogRouteMeta].filter((route) => routes.some((entry) => entry.loc === route.loc)).map((route) => {
   const matchedSitemap = routes.find((entry) => entry.loc === route.loc);
   const primaryImageUrl = absoluteUrl(route.image || "/og-image.png");
   const webpageSchema = {
@@ -678,13 +675,13 @@ const routeManifestRoutes = [...baseRouteMeta, ...bookRouteMeta, ...blogRouteMet
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#person` },
     inLanguage: "en-US",
-    dateModified: matchedSitemap?.lastmod || today,
+    ...(matchedSitemap?.lastmod && matchedSitemap.lastmod !== today ? { dateModified: matchedSitemap.lastmod } : {}),
   };
 
   return {
     ...route,
     url: absoluteUrl(route.loc),
-    lastmod: matchedSitemap?.lastmod || today,
+    lastmod: matchedSitemap?.lastmod === today ? undefined : matchedSitemap?.lastmod,
     image: primaryImageUrl,
     schemas: [webpageSchema, ...(route.schema ? [route.schema] : [])],
   };
@@ -749,7 +746,7 @@ for (const book of books) {
   });
 }
 
-const imageEntries = [...routeImageMap.entries()].map(([loc, images]) => ({
+const imageEntries = [...routeImageMap.entries()].filter(([loc]) => routes.some((route) => route.loc === loc)).map(([loc, images]) => ({
   loc,
   images: [...images.values()],
 }));
@@ -760,9 +757,7 @@ ${routes
   .map(
     ({ loc, changefreq, priority, lastmod }) => `  <url>
     <loc>${xmlEscape(absoluteUrl(loc))}</loc>
-    <lastmod>${xmlEscape(lastmod)}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
+${lastmod && lastmod !== today ? `    <lastmod>${xmlEscape(lastmod)}</lastmod>\n` : ""}
   </url>`,
   )
   .join("\n")}
@@ -800,13 +795,9 @@ ${geoLocation}${license}
 </urlset>
 `;
 
-const robotsTxt = `User-agent: *
-Disallow: /
-
-# STAGING COPY — kiminou-knox-website rebuild canvas. Indexing disabled
-# until the rebuild is finished. Restore the production robots.txt
-# before this ever serves the live domain.
-`;
+const robotsTxt = indexable
+  ? `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\nSitemap: ${SITE_URL}/image-sitemap.xml\n`
+  : `User-agent: *\nDisallow: /\n`;
 
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
