@@ -7,7 +7,7 @@
 // The site ships with indexing disabled (noindex + X-Robots-Tag) until the
 // rebuild is finished and promoted. Production stays untouched until then.
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Switch, Route, Link, useLocation } from "wouter";
 import ParticleHero from "./components/ParticleHero";
 import HomeSections from "./components/HomeSections";
@@ -27,10 +27,16 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import BookUniverse from "./pages/BookUniverse";
 import Now from "./pages/Now";
+import LegacyTimeline from "./pages/LegacyTimeline";
+import MediaGallery from "./pages/MediaGallery";
+import Recruiting from "./pages/Recruiting";
+import ReadingList from "./pages/ReadingList";
 
 function ScrollToTop() {
   const [location] = useLocation();
+  const initialLocation = useRef(location);
   useEffect(() => {
+    if (location !== initialLocation.current) document.querySelectorAll("script[data-seo-static]").forEach((element) => element.remove());
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [location]);
   return null;
@@ -40,8 +46,8 @@ function Home() {
   return (
     <>
       <Seo
-        title="Kiminou Knox | Athlete, Author, Speaker"
-        description="Official home of Kiminou Knox: author, athlete, speaker, and creative voice from the Bay Area. Explore books, essays, sports, and booking info."
+        title="Kiminou Knox | Author, Poet, and Host of KimYaps"
+        description="Official website of Kiminou Knox, Bay Area raised author and poet of ten published books, host of KimYaps, Director at AAFC, and creator of the Black Boy Lie universe."
         path="/"
         image="/photos/kiminou-knox/kiminou-knox-official-author-headshot-2026.jpg"
       />
@@ -102,6 +108,10 @@ export default function App() {
         <Route path="/speaking" component={Speaking} />
         <Route path="/press" component={Press} />
         <Route path="/sports" component={Sports} />
+        <Route path="/sports/recruiting" component={Recruiting} />
+        <Route path="/legacy" component={LegacyTimeline} />
+        <Route path="/media" component={MediaGallery} />
+        <Route path="/reading-list" component={ReadingList} />
         <Route path="/contact" component={Contact} />
         <Route path="/author" component={Author} />
         <Route path="/work" component={Work} />

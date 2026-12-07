@@ -16,6 +16,7 @@ if (!fs.existsSync(routeManifestPath)) {
 
 const template = fs.readFileSync(templatePath, "utf8");
 const manifest = JSON.parse(fs.readFileSync(routeManifestPath, "utf8"));
+const indexable = process.env.SEO_INDEXABLE === "1" || (process.env.SEO_INDEXABLE !== "0" && process.env.VERCEL_ENV === "production");
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -97,12 +98,14 @@ function renderHead(route) {
 
   return `    <title data-seo-static>${escapeHtml(route.title)}</title>
     <meta data-seo-static name="description" content="${escapeAttr(route.description)}">
-    <meta data-seo-static name="robots" content="noindex, nofollow">
+    <meta data-seo-static name="robots" content="${indexable ? "index, follow, max-image-preview:large" : "noindex, nofollow"}">
     <meta data-seo-static name="theme-color" content="#090705">
     <link data-seo-static rel="canonical" href="${escapeAttr(canonical)}">
     <link data-seo-static rel="alternate" type="application/rss+xml" title="Kiminou Knox Journal RSS" href="${manifest.site.url}/rss.xml">
     <link data-seo-static rel="alternate" type="application/atom+xml" title="Kiminou Knox Journal Atom" href="${manifest.site.url}/feed.xml">
     <link data-seo-static rel="manifest" href="/manifest.webmanifest">
+    <meta data-seo-static property="og:site_name" content="${escapeAttr(manifest.site.name)}">
+    <meta data-seo-static property="og:locale" content="en_US">
     <meta data-seo-static property="og:type" content="${route.loc?.startsWith("/blog/") ? "article" : route.loc?.startsWith("/books/") ? "book" : "website"}">
     <meta data-seo-static property="og:url" content="${escapeAttr(canonical)}">
     <meta data-seo-static property="og:title" content="${escapeAttr(route.title)}">
@@ -113,6 +116,8 @@ function renderHead(route) {
     ${route.imageHeight ? `<meta data-seo-static property="og:image:height" content="${escapeAttr(route.imageHeight)}">` : ""}
     <meta data-seo-static property="og:image:alt" content="${escapeAttr(route.title)}">
     <meta data-seo-static name="twitter:card" content="summary_large_image">
+    <meta data-seo-static name="twitter:site" content="@KnoxKiminou">
+    <meta data-seo-static name="twitter:image:alt" content="${escapeAttr(route.title)}">
     <meta data-seo-static name="twitter:url" content="${escapeAttr(canonical)}">
     <meta data-seo-static name="twitter:title" content="${escapeAttr(route.title)}">
     <meta data-seo-static name="twitter:description" content="${escapeAttr(route.description)}">
@@ -140,6 +145,9 @@ function renderBody(route) {
     ["/speaking", "Speaking"],
     ["/blog", "Blog"],
     ["/contact", "Contact"],
+    ["/press", "Press"],
+    ["/work", "Work"],
+    ["/now", "Now"],
   ];
 
   return `
@@ -152,6 +160,7 @@ function renderBody(route) {
             <article>
               <h1>${escapeHtml(heading)}</h1>
               <p>${escapeHtml(route.description)}</p>
+              ${route.sections?.[0]?.text && route.sections[0].text !== route.description ? `<p>${escapeHtml(route.sections[0].text)}</p>` : ""}
               ${(route.sections || [])
                 .slice(1)
                 .map(
@@ -162,6 +171,7 @@ function renderBody(route) {
                 )
                 .join("\n              ")}
             </article>
+            ${route.loc === "/books" || route.loc === "/blog" ? `<nav aria-label="Explore ${escapeAttr(route.title)}">${manifest.routes.filter((item) => item.loc.startsWith(`${route.loc}/`)).map((item) => `<a href="${escapeAttr(item.loc)}">${escapeHtml(item.title)}</a>`).join("\n")}</nav>` : ""}
           </main>
         </div>
       </div>`;

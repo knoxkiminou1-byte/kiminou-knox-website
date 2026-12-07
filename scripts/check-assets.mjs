@@ -6,7 +6,7 @@ const kiminouRoot = path.join(repoRoot, "artifacts", "kiminou");
 const srcRoot = path.join(kiminouRoot, "src");
 const publicRoot = path.join(kiminouRoot, "public");
 
-const SCAN_EXTS = new Set([".ts", ".tsx", ".css", ".json", ".xml", ".mjs"]);
+const SCAN_EXTS = new Set([".ts", ".tsx", ".css", ".json", ".xml", ".mjs", ".html", ".webmanifest"]);
 const IGNORE_DIRS = new Set(["node_modules", "dist", ".git"]);
 const ASSET_EXT_PATTERN =
   "png|jpe?g|webp|gif|svg|ico|pdf|mp3|mp4|wav|m4a|json|xml|txt|webmanifest|css|woff2?|ttf";
@@ -45,6 +45,7 @@ function collectReferences(filePath) {
 const scanRoots = [srcRoot, publicRoot];
 const filesToScan = scanRoots.flatMap((root) => (fs.existsSync(root) ? walk(root) : []));
 
+filesToScan.push(path.join(kiminouRoot, "index.html"));
 const allRefs = new Map(); // asset path -> Set of files referencing it
 for (const file of filesToScan) {
   for (const ref of collectReferences(file)) {
@@ -55,7 +56,8 @@ for (const file of filesToScan) {
 
 const missing = [];
 for (const [ref, referencedBy] of allRefs) {
-  const onDisk = path.join(publicRoot, ref);
+  if (ref.startsWith("/src/")) continue; // Vite entry, not a public asset
+  const onDisk = path.join(publicRoot, decodeURIComponent(ref));
   if (!fs.existsSync(onDisk)) {
     missing.push({ ref, referencedBy: [...referencedBy] });
   }

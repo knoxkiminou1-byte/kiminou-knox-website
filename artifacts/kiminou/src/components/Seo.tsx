@@ -25,17 +25,14 @@ export default function Seo({
   path: string;
   image?: string;
 }) {
-  const canonical = `${SITE_URL}${path}`;
+  const canonical = new URL(path, SITE_URL).href;
   const ogImage = image
     ? image.startsWith("http")
       ? image
       : `${SITE_URL}${image}`
     : SITE_IMAGE;
-  const robots =
-    typeof window !== "undefined" &&
-    window.location.hostname.endsWith("vercel.app")
-      ? "noindex, nofollow"
-      : "index, follow";
+  const productionHost = typeof window !== "undefined" && ["www.kiminouknox.com", "kiminouknox.com"].includes(window.location.hostname);
+  const robots = productionHost && path !== "/404" ? "index, follow, max-image-preview:large" : "noindex, nofollow";
 
   return (
     <Helmet>
@@ -43,7 +40,12 @@ export default function Seo({
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
       <meta name="robots" content={robots} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={path.startsWith("/blog/") ? "article" : path.startsWith("/books/") && path !== "/books/universe" ? "book" : "website"} />
+      <meta property="og:locale" content="en_US" />
+      <meta property="og:image:alt" content={title} />
+      <link rel="alternate" type="application/rss+xml" title="Kiminou Knox Journal RSS" href={`${SITE_URL}/rss.xml`} />
+      <link rel="alternate" type="application/atom+xml" title="Kiminou Knox Journal Atom" href={`${SITE_URL}/feed.xml`} />
+      <link rel="manifest" href="/manifest.webmanifest" />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
@@ -54,6 +56,7 @@ export default function Seo({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={title} />
     </Helmet>
   );
 }
