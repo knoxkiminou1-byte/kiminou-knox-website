@@ -22,7 +22,6 @@ import Press from "./pages/Press";
 import Sports from "./pages/Sports";
 import Contact from "./pages/Contact";
 import Author from "./pages/Author";
-import Work from "./pages/Work";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import BookUniverse from "./pages/BookUniverse";
@@ -114,7 +113,6 @@ export default function App() {
         <Route path="/reading-list" component={ReadingList} />
         <Route path="/contact" component={Contact} />
         <Route path="/author" component={Author} />
-        <Route path="/work" component={Work} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/now" component={Now} />

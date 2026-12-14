@@ -534,10 +534,7 @@ canvasEl.style.display = "none";
         </span>
       </h1>
       <p className="kk-hero-sub">
-        10 books. Basketball. Business.
-      </p>
-      <p className="kk-hero-tag">
-        Creating the next chapter in public.
+        Kiminou Knox is a Bay Area author, poet and athlete with ten published books.
       </p>
     </section>
   );

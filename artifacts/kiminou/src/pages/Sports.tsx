@@ -61,7 +61,7 @@ export default function Sports() {
             The court made <em className="italic">the builder.</em>
           </>
         }
-        lede="Before the ten books and the businesses, there was the gym — early mornings, film sessions, and the daily proof that showing up compounds."
+        lede="Alongside writing, I'm continuing my development as a basketball player."
         stats={[
           { label: "Height", value: "6'8\"" },
           { label: "Position", value: "Forward / Center" },

@@ -9,7 +9,6 @@ const links = [
   { href: "/books/universe", label: "Book Universe" },
   { href: "/sports", label: "Athletics" },
   { href: "/speaking", label: "Voice" },
-  { href: "/work", label: "Work" },
   { href: "/blog", label: "Journal" },
   { href: "/now", label: "Now" },
   { href: "/author", label: "Bio" },
@@ -42,8 +41,7 @@ export default function SiteFooter() {
               Author · Athlete · Builder · Voice
             </p>
             <p className="mt-6 max-w-sm leading-relaxed text-(--kk-paper)/42">
-              Ten books, basketball, KimYaps, speaking, and live builder work —
-              one body of work, still being written.
+              Kiminou Knox — Author and athlete.
             </p>
           </motion.div>
 

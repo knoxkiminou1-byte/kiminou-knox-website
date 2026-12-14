@@ -74,12 +74,22 @@
     },
     {
       "source": "/portfolio",
-      "destination": "/work",
+      "destination": "/",
       "permanent": true
     },
     {
       "source": "/photos",
       "destination": "/media",
+      "permanent": true
+    },
+    {
+      "source": "/work",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/",
       "permanent": true
     }
   ]

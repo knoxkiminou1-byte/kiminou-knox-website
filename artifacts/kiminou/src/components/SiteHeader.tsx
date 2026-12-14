@@ -7,7 +7,6 @@ const navItems = [
   { href: "/books", label: "Books" },
   { href: "/sports", label: "Athletics" },
   { href: "/speaking", label: "Voice" },
-  { href: "/work", label: "Work" },
   { href: "/blog", label: "Journal" },
   { href: "/now", label: "Now" },
   { href: "/author", label: "Bio" },

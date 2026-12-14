@@ -47,7 +47,7 @@ const faqs = [
   },
   {
     q: "What is KimYaps?",
-    a: "KimYaps is Kiminou's podcast — honest conversations about navigating pain, finding purpose, and giving yourself and others a little extra grace. Available on Apple Podcasts, Spotify, and Amazon Music.",
+    a: "KimYaps is where I explore literature, psychology, philosophy and faith.",
   },
 ];
 
@@ -130,8 +130,7 @@ export default function Speaking() {
       {/* ——— Podcast ——— */}
       <Section dark eyebrow="KimYaps" title="The podcast">
         <p className="max-w-2xl text-lg leading-relaxed text-(--kk-paper)/70">
-          Honest conversations about navigating pain, finding purpose, and giving
-          yourself — and others — a little extra grace.
+          KimYaps is where I explore literature, psychology, philosophy and faith.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           {podcastLinks.map((p) => (

@@ -1,7 +1,7 @@
 export function BioIntroduction() {
   return (
     <p data-testid="about-intro">
-      I was born in Hayward, California, and raised in East Palo Alto. I'm an author, poet, athlete and entrepreneur, with ten published books and a growing body of work in literature, music and digital media. My Christian faith sits at the center of everything I make. I write about Black boys and men, and about how we learn to love God, our families and ourselves.
+      I was born in Hayward and raised in East Palo Alto. I write poetry and fiction, and much of my work deals with faith, family and the experiences of Black boys growing into men.
     </p>
   );
 }
@@ -9,11 +9,12 @@ export function BioIntroduction() {
 export function BioBody() {
   return (
     <div className="space-y-6">
+      <p data-testid="about-literary-philosophy">I write about people who are still trying to understand themselves. Faith, family and love often find their way into those stories.</p>
       <p data-testid="about-books">
         I write poetry, fiction and children's books. <em>The Spirit of Solomon</em>, <em>Poems from a Black Boy</em>, <em>Boys Raised in Silence</em> and <em>Why Did You Ghost Me?</em> are some of them, and my cousin Matsoua Malonga and I have written children's books together. In 2026 I published <em>7.16.74: An Ode to Rashida</em>, a collection for my mother.
       </p>
       <p data-testid="about-work">
-        Beyond the page, I work with Artists and Athletes for Change, building digital projects and opening doors for young people in technology, business and the creative arts. I also host KimYaps, where I talk about faith, masculinity, relationships and culture, including the hard conversations that come with growing up.
+        I work with Artists and Athletes for Change. KimYaps is where I explore literature, psychology, philosophy and faith.
       </p>
       <p data-testid="about-stats">
         I studied at Ygnacio Valley High School, Cristo Rey De La Salle and Bishop O'Dowd, and I played basketball and football while I kept writing. In February 2025, the Miles Hall Foundation's Breaking Barriers Youth Summit recognized my essay on Black brotherhood.
@@ -29,7 +30,7 @@ export function BioBody() {
         <p>Before all of them stood my great-grandfather, Reverend Elisha Bonaparte McNair, a United States Army chaplain. In 1949, a record of his humanitarian service in postwar Germany was published.</p>
       </section>
       <p data-testid="about-closing" className="pt-4 font-medium">
-        I'm still early in my career. There are books I haven't finished, places I haven't played, and things about God and life I'm still learning. This website holds what I've finished and what I'm building now.
+        Thanks for taking the time to learn a little about me.
       </p>
     </div>
   );
