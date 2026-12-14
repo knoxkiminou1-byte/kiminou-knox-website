@@ -19,13 +19,13 @@ const lanes = [
   },
   {
     title: "Athlete",
-    body: "6’8″ forward/center out of the Bay Area. The court was the first classroom — discipline, coaching, and showing up daily.",
+    body: "Alongside writing, I'm continuing my development as a basketball player.",
     href: "/sports",
     label: "The discipline chapter",
   },
   {
     title: "Voice",
-    body: "Host of KimYaps — honest conversations about navigating pain, finding purpose, and giving grace. On Apple Podcasts, Spotify, and Amazon Music.",
+    body: "KimYaps is where I explore literature, psychology, philosophy and faith.",
     href: "/speaking",
     label: "Listen to KimYaps",
   },
@@ -81,11 +81,11 @@ export default function Author() {
           </div>
         </Section>
 
-        <Section eyebrow="Two Disciplines" title="The court and the page use the same muscle">
+        <Section eyebrow="Two Disciplines" title="Writing and athletics">
           <div className="grid overflow-hidden rounded-sm border border-(--kk-ink)/12 md:grid-cols-2">
             <div className="bg-(--kk-ink) p-8 text-(--kk-paper) md:p-10">
               <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-(--kk-gold)">The athlete</p>
-              <h3 className="mt-4 font-serif text-4xl">Reps before applause.</h3>
+              <h3 className="mt-4 font-serif text-4xl">Basketball</h3>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-(--kk-paper)/68">
                 Film, training, recovery, correction, another rep. Basketball made repetition normal
                 before the books ever asked for it.
@@ -99,7 +99,7 @@ export default function Author() {
             </div>
             <div className="bg-(--kk-card) p-8 md:p-10">
               <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-(--kk-brass)">The author</p>
-              <h3 className="mt-4 font-serif text-4xl">Pages before permission.</h3>
+              <h3 className="mt-4 font-serif text-4xl">Writing</h3>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-(--kk-ink)/68">
                 Draft, revise, publish, learn, write again. Ten books came from treating the page
                 with the same daily seriousness as the gym.
@@ -114,7 +114,7 @@ export default function Author() {
           </div>
         </Section>
 
-        <Section eyebrow="The Lanes" title="One person, four fronts">
+        <Section eyebrow="The Lanes" title="Explore my work">
           <div className="grid gap-6 md:grid-cols-2">
             {lanes.map((lane) => (
               <div
@@ -133,7 +133,7 @@ export default function Author() {
           </div>
         </Section>
 
-        <Section dark eyebrow="The Constellation" title="The record connects">
+        <Section dark eyebrow="The Constellation" title="Selected milestones">
           <div className="relative max-w-5xl">
             <div
               className="absolute left-5 top-5 bottom-5 w-px bg-(--kk-paper)/18 md:left-[7%] md:right-[7%] md:top-5 md:bottom-auto md:h-px md:w-auto"

@@ -263,7 +263,6 @@ const publishedPosts = blogData.posts
 const routes = [
   { loc: "/", changefreq: "weekly", priority: "1.0", lastmod: today },
   { loc: "/author", changefreq: "monthly", priority: "0.9", lastmod: today },
-  { loc: "/work", changefreq: "monthly", priority: "0.75" },
   { loc: "/legacy", changefreq: "monthly", priority: "0.7", lastmod: today },
   { loc: "/books", changefreq: "weekly", priority: "0.95", lastmod: today },
   { loc: "/books/universe", changefreq: "monthly", priority: "0.7", lastmod: today },
@@ -360,21 +359,6 @@ const baseRouteMeta = [
       },
     ],
     schemaType: "ProfilePage",
-  },
-  {
-    loc: "/work",
-    title: "Work — Kiminou Knox",
-    description:
-      "Selected builder work by Kiminou Knox: client websites and the AAFC engine — every project live, nothing conceptual.",
-    image: KIMINOU_PHOTOS.officialHeadshot.loc,
-    keywords: ["Kiminou Knox work", "Kiminou Knox websites", "AAFC", "web design"],
-    sections: [
-      {
-        heading: "Work",
-        text: "Client websites and the AAFC engine — every project live and visitable.",
-      },
-    ],
-    schemaType: "WebPage",
   },
   {
     loc: "/legacy",
