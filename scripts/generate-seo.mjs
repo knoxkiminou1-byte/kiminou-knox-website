@@ -300,7 +300,7 @@ const baseRouteMeta = [
     loc: "/",
     title: "Kiminou Knox | Athlete, Author, Speaker",
     description:
-      "Official home of Kiminou Knox: author, athlete, speaker, and creative voice from the Bay Area. Explore books, essays, sports, and booking info.",
+      "Kiminou Knox is a Bay Area author, poet and athlete with ten published books.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox", "author", "athlete", "speaker", "Bay Area", "poetry"],
     sections: [
@@ -319,13 +319,13 @@ const baseRouteMeta = [
     loc: "/about",
     title: "About - Kiminou Knox",
     description:
-      "About Kiminou Knox, Bay Area author, athlete, speaker, and creative voice writing across faith, identity, love, and discipline.",
+      "I was born in Hayward and raised in East Palo Alto. I write poetry and fiction, and much of my work deals with faith, family and the experiences of Black boys growing into men.",
     image: KIMINOU_PHOTOS.outdoorPortrait.loc,
     keywords: ["Kiminou Knox biography", "Kiminou Knox about", "Bay Area author", "athlete author"],
     sections: [
       {
         heading: "About Kiminou Knox",
-        text: "Kiminou Knox is an author, athlete, speaker, and creative voice from the Bay Area.",
+        text: "I was born in Hayward and raised in East Palo Alto. I write poetry and fiction, and much of my work deals with faith, family and the experiences of Black boys growing into men.",
       },
     ],
     schemaType: "AboutPage",
@@ -349,7 +349,7 @@ const baseRouteMeta = [
     loc: "/author",
     title: "Kiminou Knox | Author Profile",
     description:
-      "Author profile for Kiminou Knox, a young Bay Area writer with published books across poetry, faith, identity, love, and voice.",
+      "I was born in Hayward and raised in East Palo Alto. I write poetry and fiction, and much of my work deals with faith, family and the experiences of Black boys growing into men.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox author", "author profile", "young author", "Bay Area writer"],
     sections: [
@@ -409,13 +409,13 @@ const baseRouteMeta = [
     loc: "/speaking",
     title: "Speaking & KimYaps Podcast - Kiminou Knox",
     description:
-      "Book Kiminou Knox for talks on discipline, Black boy voice, faith, youth leadership, writing, athletics, and creative work, or tune into KimYaps podcast episodes.",
+      "KimYaps is where I explore literature, psychology, philosophy and faith.",
     image: KIMINOU_PHOTOS.officialHeadshot.loc,
     keywords: ["Kiminou Knox speaker", "KimYaps podcast", "youth speaker", "athlete speaker", "author speaker"],
     sections: [
       {
         heading: "Speaking & KimYaps",
-        text: "Kiminou Knox speaks on discipline, faith, youth voice, Black boyhood, creative work, and the bridge between athletics and writing. KimYaps carries that voice into honest podcast conversations about pain, purpose, faith, and grace.",
+        text: "KimYaps is where I explore literature, psychology, philosophy and faith.",
       },
     ],
     schemaType: "WebPage",
@@ -484,7 +484,7 @@ const baseRouteMeta = [
     loc: "/sports",
     title: "Sports & Athletics - Kiminou Knox",
     description:
-      "Athletic profile for Kiminou Knox, Bay Area basketball player and multi-sport athlete with recruiting and performance links.",
+      "Alongside writing, I'm continuing my development as a basketball player.",
     image: KIMINOU_PHOTOS.basketballJumpShot.loc,
     keywords: ["Kiminou Knox basketball", "Kiminou Knox athlete", "Bay Area basketball player"],
     sections: [

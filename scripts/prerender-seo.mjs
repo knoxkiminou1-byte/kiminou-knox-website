@@ -146,7 +146,6 @@ function renderBody(route) {
     ["/blog", "Blog"],
     ["/contact", "Contact"],
     ["/press", "Press"],
-    ["/work", "Work"],
     ["/now", "Now"],
   ];
 
