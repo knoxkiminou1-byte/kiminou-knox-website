@@ -58,17 +58,68 @@ const podcastLinks = [
   { name: "YouTube", href: "https://www.youtube.com/@KiminouKnoxOfficial" },
 ];
 
+// Only owner-approved recordings; do not repopulate from the unrestricted RSS feed.
 const episodes = [
   {
-    title: "Studio Session",
-    note: "Full episode · 35 min · KimYaps archive",
-    src: "/audio/kimyaps-kiminou-09-studio.m4a",
+    "title": "God Knows Your Heart. Are You Sure That’s Good News?",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/ed232aa0412d6103ff6b16deb4a8f6a3ec70c905d043ab9c1b545ac67c2bd546/eyJlcGlzb2RlSWQiOiIzMWExMmQ5MC05OGFmLTQ3MDUtYmJhZS1iNzc5ODliYzU3MjgiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmE5OWU1ZDA2MDAxNzRkMDQ1MWY4MTk5L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTktM19fMjMtMjUtMzYubXAzIn0=.mp3",
+    "guid": "31a12d90-98af-4705-bbae-b77989bc5728"
   },
   {
-    title: "Studio Cut",
-    note: "Full episode · 32 min · KimYaps archive",
-    src: "/audio/kimyaps-magic-episode-01.m4a",
+    "title": "The Abandoned Son and the Caged Daughter: How Childhood Wounds Shape Love",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/66d84acf960d7f6bcb7057b5e83bc730efc04510dca51434de9072a554ad40a6/eyJlcGlzb2RlSWQiOiJkYzE2NjQ0MC1jNzgxLTQ2MjgtYTc3Ni1hM2UzNzNjODQ2NzQiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmEzY2QwNmYxOGI2Mzk4ZWZlZjRmNDM5L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTYtMjVfXzgtNTMtMzUubXAzIn0=.mp3",
+    "guid": "dc166440-c781-4628-a776-a3e373c84674"
   },
+  {
+    "title": "Psychology Of The Abandoned Son",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/fdc001340d69235ae6b345999153b7545358c3da7f3a5f655ccd4c8ef0b88e6f/eyJlcGlzb2RlSWQiOiJiMWM5NzE0ZS05N2ZlLTRiZjgtOTZkYS0yNzM1OGJjOGRkNTciLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmEzYjI3YTBlYTRhZWZmNGU2NWVkZjgxL2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTYtMjRfXzItNDEtMy5tcDMifQ==.mp3",
+    "guid": "b1c9714e-97fe-4bf8-96da-27358bc8dd57"
+  },
+  {
+    "title": "Black Mothers, Black Daughters, and What We Inherit",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/28006f4b511c26bfe5ee180c179ae40c9b5f3c52768b9532ae230e9096781c8a/eyJlcGlzb2RlSWQiOiJhMTI2MTlkNS03NzY1LTQzYzgtYTA3MC0yMjMyMzE5YTIzODAiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNmEzYjFmMjYxMmYwNDQ4OWI4OGUwNDg5L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTYtMjRfXzItNC01NC5tcDMifQ==.mp3",
+    "guid": "a12619d5-7765-43c8-a070-2232319a2380"
+  },
+  {
+    "title": "When Pain Becomes Your Personality | Inner Voice Healing | KimYaps",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/981da2339c4ad8e625515af307b714ae0e540e673f44ad056e6ffa8cff57f767/eyJlcGlzb2RlSWQiOiJkZDIzYmY0ZS04ZGY1LTQ4YTQtYmZlNC1mN2UyM2ZkMjQyYWUiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjliMGU1YWFmMDk3NTAzOGE5NjczODM0L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTMtMTFfXzQtNDYtNTAubXAzIn0=.mp3",
+    "guid": "dd23bf4e-8df5-48a4-bfe4-f7e23fd242ae"
+  },
+  {
+    "title": "Manipulation in Relationships Part 1 | KimYaps",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/326e56191f0de59054df371e0b919aaf5b069ad984754440373bb80661c23fa2/eyJlcGlzb2RlSWQiOiI2NWMwNmExNy03MGFjLTQ1OTUtYjFlNi1kMGRhY2RiYjc4ZTciLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjlhMzUxMjIwZjM3YjYwYjYxMWI0YzE4L2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTItMjhfXzIxLTMzLTM4Lm1wMyJ9.mp3",
+    "guid": "65c06a17-70ac-4595-b1e6-d0dacdbb78e7"
+  },
+  {
+    "title": "Protecting Your Peace or Avoiding Love? | KimYaps",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/d19ebfb2f1a5c0e744188ecd73f31f66291fc0198cd706f56ecd50ac32d8edbe/eyJlcGlzb2RlSWQiOiIzMDkzYWFkNy0wODU2LTQ4NjktODg2Zi0wMDY5NmQ3MWFmZWEiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjk5ZDUyNjU5YzNiN2YyOWE2OTBlYTdlL2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTItMjRfXzgtMjUtMjUubXAzIn0=.mp3",
+    "guid": "3093aad7-0856-4869-886f-00696d71afea"
+  },
+  {
+    "title": "The Power of the Tongue Part 2: Self-Talk and Faith | KimYaps",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/e4a439b8e2ef53b5ab56fceac696469af9bba05b70a8ec0b966a033566f73029/eyJlcGlzb2RlSWQiOiIxZTU1YTU3Yi04MjEzLTQ0MTgtODg3Zi0xM2YyM2ExZmFiYTYiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjk3YjA3OTg2ZTZhNzQ4ZjBiMmI2MWFmL2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTEtMjlfXzgtOS0xMS5tcDMifQ==.mp3",
+    "guid": "1e55a57b-8213-4418-887f-13f23a1faba6"
+  },
+  {
+    "title": "The Power of the Tongue Part 1: Words Shape Your Life | KimYaps",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/bfbbf843f0e3ee6844fd54b145f48dbee9adeeca230908d7712284fc058251d4/eyJlcGlzb2RlSWQiOiJkZWY1ZTZlMi05MWUyLTQ3YzAtODE0Yy02NDJmYjkyODQ1NDIiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjk3OWI0OTAwYTdlZjQ3ODMzYTE1MjBmL2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI2LTEtMjhfXzgtMi00MC5tcDMifQ==.mp3",
+    "guid": "def5e6e2-91e2-47c0-814c-642fb9284542"
+  },
+  {
+    "title": "Lone Wolf Bible Study: Why Community Matters | KimYaps",
+    "note": "Selected KimYaps episode",
+    "src": "https://api.riverside.com/hosting-analytics/media/966495651fe2aea28c2f507df9840e22d7eeb7958d701aeb1889523c1177c56e/eyJlcGlzb2RlSWQiOiI1NDJkNzdhZi0zYTc4LTRmYTItYTc2Ni03YTE2Y2M4NDFmNjYiLCJwb2RjYXN0SWQiOiJmYjFkOWEzMS1jMTk4LTQxYmMtODlmMC01NTA1NTE5MDllMWQiLCJhY2NvdW50SWQiOiI2OTA3ZmYxNmU4YjYyODJiNDRkMDQ4ZjAiLCJwYXRoIjoibWVkaWEvY2xpcHMvNjkyY2YyMTk2ZjIzMGIzZWQ5Nzk4ODRjL2tpbWlub3VzLXN0dWRpby1jb21wb3Nlci0yMDI1LTEyLTFfXzItNDAtNDEubXAzIn0=.mp3",
+    "guid": "542d77af-3a78-4fa2-a766-7a16cc841f66"
+  }
 ];
 
 export default function Speaking() {
@@ -76,7 +127,7 @@ export default function Speaking() {
     <>
       <Seo
         title="Speaking & KimYaps Podcast - Kiminou Knox"
-        description="Book Kiminou Knox for talks on discipline, Black boy voice, faith, youth leadership, writing, athletics, and creative work, or tune into KimYaps podcast episodes."
+        description="KimYaps is where I explore literature, psychology, philosophy and faith."
         path="/speaking"
         image="/photos/kiminou-knox/kiminou-knox-official-author-headshot-2026.jpg"
       />
@@ -85,10 +136,10 @@ export default function Speaking() {
         eyebrow="Speaking & Voice"
         title={
           <>
-            A voice the room <em className="italic">remembers.</em>
+            Speaking and <em className="italic">KimYaps.</em>
           </>
         }
-        lede="Kiminou speaks to schools, teams, youth programs, and faith communities — on discipline, identity, and the work of finding a voice without performing one."
+        lede="Speaking inquiries are welcome from schools, teams, youth programs and faith communities."
         stats={[
           { label: "Signature talks", value: "3" },
           { label: "Podcast", value: "KimYaps" },

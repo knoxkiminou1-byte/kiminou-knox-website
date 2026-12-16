@@ -46,7 +46,7 @@ function Home() {
     <>
       <Seo
         title="Kiminou Knox | Author, Poet, and Host of KimYaps"
-        description="Official website of Kiminou Knox, Bay Area raised author and poet of ten published books, host of KimYaps, Director at AAFC, and creator of the Black Boy Lie universe."
+        description="Kiminou Knox is a Bay Area author, poet and athlete with ten published books."
         path="/"
         image="/photos/kiminou-knox/kiminou-knox-official-author-headshot-2026.jpg"
       />
